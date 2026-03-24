@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head><title>Generate App Icons</title></head>
+<body>
+<canvas id="icon" width="1024" height="1024"></canvas>
+<canvas id="adaptive" width="1024" height="1024"></canvas>
+<canvas id="splash" width="1284" height="2778"></canvas>
+<canvas id="favicon" width="48" height="48"></canvas>
+<canvas id="notification" width="96" height="96"></canvas>
+<script>
+// App Icon (1024x1024)
+function drawIcon(ctx, size) {
+  // Background
+  ctx.fillStyle = '#1a1a2e';
+  ctx.fillRect(0, 0, size, size);
+
+  const cx = size / 2;
+  const cy = size / 2;
+  const r = size * 0.35;
+
+  // Gradient
+  const grad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+  grad.addColorStop(0, '#2563EB');
+  grad.addColorStop(1, '#4F46E5');
+
+  // Outer dotted circle
+  ctx.strokeStyle = '#2563EB';
+  ctx.lineWidth = size * 0.008;
+  ctx.globalAlpha = 0.5;
+  ctx.setLineDash([size * 0.015, size * 0.01]);
+  ctx.beginPath();
+  ctx.arc(cx, cy, size * 0.42, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+  ctx.setLineDash([]);
+
+  // Inner circle
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Airplane
+  ctx.fillStyle = 'white';
+  ctx.beginPath();
+  const s = r * 0.55;
+  ctx.moveTo(cx, cy - s);
+  ctx.lineTo(cx + s * 0.15, cy - s * 0.1);
+  ctx.lineTo(cx + s * 0.6, cy - s * 0.1);
+  ctx.lineTo(cx + s * 0.15, cy + s * 0.1);
+  ctx.lineTo(cx + s * 0.3, cy + s * 0.5);
+  ctx.lineTo(cx, cy + s * 0.3);
+  ctx.lineTo(cx - s * 0.3, cy + s * 0.5);
+  ctx.lineTo(cx - s * 0.15, cy + s * 0.1);
+  ctx.lineTo(cx - s * 0.6, cy - s * 0.1);
+  ctx.lineTo(cx - s * 0.15, cy - s * 0.1);
+  ctx.closePath();
+  ctx.fill();
+
+  // Cardinal dots
+  const dotR = size * 0.025;
+  const dotDist = size * 0.46;
+  ctx.fillStyle = grad;
+  [[cx, cy - dotDist], [cx, cy + dotDist], [cx + dotDist, cy], [cx - dotDist, cy]].forEach(([x, y]) => {
+    ctx.beginPath();
+    ctx.arc(x, y, dotR, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+// Main icon
+const iconCanvas = document.getElementById('icon');
+drawIcon(iconCanvas.getContext('2d'), 1024);
+
+// Adaptive icon (Android - icon centered on larger canvas with padding)
+const adaptiveCanvas = document.getElementById('adaptive');
+const actx = adaptiveCanvas.getContext('2d');
+actx.fillStyle = '#1a1a2e';
+actx.fillRect(0, 0, 1024, 1024);
+drawIcon(actx, 1024);
+
+// Splash screen
+const splashCanvas = document.getElementById('splash');
+const sctx = splashCanvas.getContext('2d');
+sctx.fillStyle = '#1a1a2e';
+sctx.fillRect(0, 0, 1284, 2778);
+drawIcon(sctx, 300);
+// Redraw centered
+sctx.clearRect(0, 0, 1284, 2778);
+sctx.fillStyle = '#1a1a2e';
+sctx.fillRect(0, 0, 1284, 2778);
+// Draw icon in center
+const splashIconSize = 280;
+sctx.save();
+sctx.translate(1284/2 - splashIconSize/2, 2778/2 - splashIconSize/2 - 100);
+// Simplified centered icon
+const sg = sctx.createLinearGradient(0, 0, splashIconSize, splashIconSize);
+sg.addColorStop(0, '#2563EB');
+sg.addColorStop(1, '#4F46E5');
+sctx.fillStyle = sg;
+sctx.beginPath();
+sctx.arc(splashIconSize/2, splashIconSize/2, splashIconSize * 0.4, 0, Math.PI * 2);
+sctx.fill();
+// Airplane on splash
+sctx.fillStyle = 'white';
+const scx = splashIconSize/2, scy = splashIconSize/2, ss = splashIconSize * 0.22;
+sctx.beginPath();
+sctx.moveTo(scx, scy - ss);
+sctx.lineTo(scx + ss*0.15, scy - ss*0.1);
+sctx.lineTo(scx + ss*0.6, scy - ss*0.1);
+sctx.lineTo(scx + ss*0.15, scy + ss*0.1);
+sctx.lineTo(scx + ss*0.3, scy + ss*0.5);
+sctx.lineTo(scx, scy + ss*0.3);
+sctx.lineTo(scx - ss*0.3, scy + ss*0.5);
+sctx.lineTo(scx - ss*0.15, scy + ss*0.1);
+sctx.lineTo(scx - ss*0.6, scy - ss*0.1);
+sctx.lineTo(scx - ss*0.15, scy - ss*0.1);
+sctx.closePath();
+sctx.fill();
+sctx.restore();
+// Text
+sctx.fillStyle = 'white';
+sctx.font = 'bold 48px -apple-system, system-ui, sans-serif';
+sctx.textAlign = 'center';
+sctx.fillText('PolicyPilot360', 1284/2, 2778/2 + 120);
+
+// Notification icon
+const notifCanvas = document.getElementById('notification');
+const nctx = notifCanvas.getContext('2d');
+nctx.fillStyle = 'transparent';
+nctx.clearRect(0, 0, 96, 96);
+drawIcon(nctx, 96);
+
+// Download helper
+function download(canvas, name) {
+  const a = document.createElement('a');
+  a.download = name;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+}
+
+document.body.innerHTML += '<div style="padding:20px;font-family:system-ui">';
+document.body.innerHTML += '<h2>App Icons Generated</h2>';
+document.body.innerHTML += '<p>Right-click each image and "Save As" to download:</p>';
+document.body.innerHTML += '<h3>App Icon (1024x1024)</h3>';
+document.body.innerHTML += '<img src="' + iconCanvas.toDataURL() + '" width="200"><br><br>';
+document.body.innerHTML += '<h3>Adaptive Icon (1024x1024)</h3>';
+document.body.innerHTML += '<img src="' + adaptiveCanvas.toDataURL() + '" width="200"><br><br>';
+document.body.innerHTML += '<h3>Splash Screen (1284x2778)</h3>';
+document.body.innerHTML += '<img src="' + splashCanvas.toDataURL() + '" width="150"><br><br>';
+document.body.innerHTML += '<h3>Notification Icon (96x96)</h3>';
+document.body.innerHTML += '<img src="' + notifCanvas.toDataURL() + '" width="96"><br>';
+document.body.innerHTML += '</div>';
+</script>
+</body>
+</html>
