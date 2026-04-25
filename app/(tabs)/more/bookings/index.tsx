@@ -8,11 +8,12 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Spacing } from '@/constants/theme';
 import { fetchBookings } from '@/lib/api';
 import type { Booking } from '@/types';
-import { format } from 'date-fns';
+import { safeFormat } from '@/lib/utils';
 
 export default function BookingsScreen() {
   const { colors } = useColorScheme();
   const [bookings, setBookings] = useState<Booking[]>([]);
+  const [timezone, setTimezone] = useState<string | undefined>();
   const [isLoading, setIsLoading] = useState(true);
 
   const loadBookings = useCallback(async () => {
@@ -20,7 +21,8 @@ export default function BookingsScreen() {
     try {
       const result = await fetchBookings();
       setBookings(result.bookings || []);
-    } catch {} finally { setIsLoading(false); }
+      if (result.timezone) setTimezone(result.timezone);
+    } catch (error) { console.error('Failed to load bookings:', error); } finally { setIsLoading(false); }
   }, []);
 
   useEffect(() => { loadBookings(); }, []);
@@ -34,7 +36,7 @@ export default function BookingsScreen() {
         <Text variant="body" style={styles.name}>{item.contact_name}</Text>
         <Text variant="caption" muted>{item.event_type?.name || 'Meeting'}</Text>
         <Text variant="caption" muted>
-          {format(new Date(item.start_time), 'MMM d, yyyy h:mm a')}
+          {safeFormat(item.start_time, 'MMM d, yyyy h:mm a', '', timezone)}
         </Text>
       </View>
       <Badge

@@ -214,7 +214,7 @@ export const fetchEventTypes = async () => {
   return res.eventTypes;
 };
 export const fetchBookings = (params?: Record<string, string | number | boolean | undefined>) =>
-  api.get<{ bookings: Booking[] }>('/api/bookings', params);
+  api.get<{ bookings: Booking[]; timezone?: string }>('/api/bookings', params);
 
 // SMS
 export const fetchSmsConversations = async () => {
@@ -235,7 +235,7 @@ export const fetchInboxEmail = async (id: string) => {
   const res = await api.get<{ email: InboxEmail }>(`/api/inbox/${id}`);
   return res.email;
 };
-export const markInboxRead = (id: string) => api.patch(`/api/inbox/${id}`, { read: true });
+export const markInboxRead = (id: string) => api.patch(`/api/inbox/${id}`, { status: 'needs_response' });
 
 // Agents (team members)
 export const fetchAgents = async () => {
