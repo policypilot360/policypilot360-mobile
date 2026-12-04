@@ -2,7 +2,7 @@
   "expo": {
     "name": "PolicyPilot360",
     "slug": "policypilot360",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "policypilot360",
@@ -27,13 +27,18 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#1a1a2e"
       },
+      "versionCode": 3,
       "package": "com.policypilot360.app",
       "permissions": [
         "CAMERA",
         "READ_CONTACTS",
         "USE_BIOMETRIC",
         "RECEIVE_BOOT_COMPLETED",
-        "VIBRATE"
+        "VIBRATE",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT"
       ]
     },
     "web": {
@@ -68,8 +73,9 @@
         "origin": false
       },
       "eas": {
-        "projectId": "YOUR_EAS_PROJECT_ID"
+        "projectId": "2840bd33-bb9e-4bd8-b172-720c8655bddd"
       }
-    }
+    },
+    "owner": "policypilot360"
   }
 }
