@@ -28,7 +28,8 @@ const menuSections: { title: string; items: MenuItem[] }[] = [
     items: [
       { label: 'Campaigns', icon: 'megaphone-outline', route: '/(tabs)/more/campaigns', color: '#14b8a6' },
       { label: 'Newsletters', icon: 'newspaper-outline', route: '/(tabs)/more/newsletters', color: '#8b5cf6' },
-      { label: 'Social Media', icon: 'share-social-outline', route: '/(tabs)/more/social', color: '#3b82f6' },
+      { label: 'Blog', icon: 'document-text-outline', route: '/(tabs)/more/blog', color: '#3b82f6' },
+      { label: 'Social Media', icon: 'share-social-outline', route: '/(tabs)/more/social', color: '#06b6d4' },
     ],
   },
   {
@@ -43,6 +44,12 @@ const menuSections: { title: string; items: MenuItem[] }[] = [
     title: 'Insights',
     items: [
       { label: 'Analytics', icon: 'bar-chart-outline', route: '/(tabs)/more/analytics', color: '#f97316' },
+    ],
+  },
+  {
+    title: 'Support',
+    items: [
+      { label: 'Get Help', icon: 'help-buoy-outline', route: '/(tabs)/more/support', color: '#ec4899' },
     ],
   },
 ];

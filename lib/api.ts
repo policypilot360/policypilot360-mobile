@@ -204,6 +204,18 @@ export const fetchTrainingResources = async () => {
   return (res as any).resources || (res as any).training || [];
 };
 
+// Blog
+export const fetchBlogPosts = () => api.get<{ posts: import('@/types').BlogPost[] }>('/api/blog');
+export const fetchBlogPost = async (id: string) => {
+  const res = await api.get<{ post: import('@/types').BlogPost }>(`/api/blog/${id}`);
+  return res.post;
+};
+
+// Support Tickets
+export const fetchSupportTickets = () => api.get<{ tickets: import('@/types').SupportTicket[] }>('/api/support');
+export const createSupportTicket = (data: Partial<import('@/types').SupportTicket>) =>
+  api.post<{ ticket: import('@/types').SupportTicket }>('/api/support', data as Record<string, unknown>);
+
 // Social
 export const fetchSocialPosts = () => api.get<{ posts: SocialPost[] }>('/api/social/posts');
 export const createSocialPost = (data: Partial<SocialPost>) => api.post<SocialPost>('/api/social/posts', data as Record<string, unknown>);

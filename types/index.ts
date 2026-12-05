@@ -282,6 +282,43 @@ export interface Booking {
   event_type?: EventType;
 }
 
+export interface BlogPost {
+  id: string;
+  tenant_id: string;
+  author_id: string;
+  title: string;
+  slug: string;
+  content: string;
+  excerpt?: string;
+  featured_image?: string;
+  status: 'draft' | 'scheduled' | 'published' | 'failed';
+  scheduled_time?: string;
+  published_at?: string;
+  wp_post_id?: number;
+  wp_post_url?: string;
+  seo_title?: string;
+  meta_description?: string;
+  tags: string[];
+  ai_generated: boolean;
+  created_at: string;
+  updated_at: string;
+  author: { full_name: string };
+}
+
+export interface SupportTicket {
+  id: string;
+  tenant_id: string;
+  user_id: string;
+  type: 'bug' | 'feature' | 'question';
+  subject: string;
+  description: string;
+  status: 'open' | 'in_progress' | 'resolved' | 'closed';
+  screenshot_url?: string;
+  created_at: string;
+  updated_at: string;
+  user?: { full_name: string; email: string };
+}
+
 export interface SmsConversation {
   id: string;
   tenant_id: string;
