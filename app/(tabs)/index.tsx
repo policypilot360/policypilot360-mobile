@@ -86,8 +86,12 @@ export default function DashboardScreen() {
     return 'Good evening';
   };
 
+  // Use custom domain if configured, otherwise fall back to default app URL
+  const appBase = tenant?.custom_domain
+    ? `https://${tenant.custom_domain}`
+    : 'https://app.policypilot360.com';
   const bookingUrl = upcoming?.bookingSlug
-    ? `https://app.policypilot360.com/book/${upcoming.bookingSlug}`
+    ? `${appBase}/book/${upcoming.bookingSlug}`
     : null;
 
   const handleCopyBookingLink = async () => {
