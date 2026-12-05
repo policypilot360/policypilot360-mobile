@@ -8,7 +8,7 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Spacing } from '@/constants/theme';
 import { fetchInboxEmails } from '@/lib/api';
 import type { InboxEmail } from '@/types';
-import { format, isToday, isYesterday } from 'date-fns';
+import { formatRelativeTime } from '@/lib/utils';
 
 export default function InboxScreen() {
   const { colors } = useColorScheme();
@@ -20,33 +20,27 @@ export default function InboxScreen() {
     try {
       const result = await fetchInboxEmails();
       setEmails(result.emails || []);
-    } catch {}
+    } catch (error) { console.error('Failed to load inbox:', error); }
     finally { setIsLoading(false); }
   }, []);
 
   useEffect(() => { loadEmails(); }, []);
 
-  const formatTime = (dateStr: string) => {
-    const date = new Date(dateStr);
-    if (isToday(date)) return format(date, 'h:mm a');
-    if (isYesterday(date)) return 'Yesterday';
-    return format(date, 'MMM d');
-  };
 
   const renderEmail = ({ item }: { item: InboxEmail }) => (
     <TouchableOpacity
-      style={[styles.row, { borderBottomColor: colors.border, backgroundColor: item.read ? colors.background : colors.secondary }]}
-      onPress={() => router.push(`/(tabs)/messages/inbox/${item.id}`)}
+      style={[styles.row, { borderBottomColor: colors.border, backgroundColor: item.status !== 'new' ? colors.background : colors.secondary }]}
+      onPress={() => router.push({ pathname: '/(tabs)/messages/inbox/[id]', params: { id: item.id } })}
       activeOpacity={0.7}
     >
       <View style={styles.emailContent}>
         <View style={styles.topRow}>
-          <Text variant="body" style={[styles.sender, !item.read && styles.bold]} numberOfLines={1}>
+          <Text variant="body" style={[styles.sender, item.status === 'new' && styles.bold]} numberOfLines={1}>
             {item.from_name || item.from_email}
           </Text>
-          <Text variant="caption" muted>{formatTime(item.created_at)}</Text>
+          <Text variant="caption" muted>{formatRelativeTime(item.created_at)}</Text>
         </View>
-        <Text variant="body" style={[styles.subject, !item.read && styles.bold]} numberOfLines={1}>
+        <Text variant="body" style={[styles.subject, item.status === 'new' && styles.bold]} numberOfLines={1}>
           {item.subject}
         </Text>
         <Text variant="caption" muted numberOfLines={1}>{item.body_text?.replace(/<[^>]*>/g, '').slice(0, 80)}</Text>

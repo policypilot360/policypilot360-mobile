@@ -10,7 +10,7 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Spacing } from '@/constants/theme';
 import { fetchRecruit } from '@/lib/api';
 import type { AgentRecruit } from '@/types';
-import { format } from 'date-fns';
+import { safeFormat } from '@/lib/utils';
 
 export default function RecruitDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -44,7 +44,7 @@ export default function RecruitDetailScreen() {
         {recruit.contact?.phone && <Row label="Phone" value={recruit.contact.phone} />}
         {recruit.license_number && <Row label="License #" value={recruit.license_number} />}
         {recruit.licensed_states?.length > 0 && <Row label="Licensed States" value={recruit.licensed_states.join(', ')} />}
-        {recruit.exam_date && <Row label="Exam Date" value={format(new Date(recruit.exam_date), 'MMM d, yyyy')} />}
+        {recruit.exam_date && <Row label="Exam Date" value={safeFormat(recruit.exam_date, 'MMM d, yyyy')} />}
         {recruit.recruiter && <Row label="Recruiter" value={recruit.recruiter.full_name} />}
       </Card>
 

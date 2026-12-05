@@ -10,7 +10,8 @@
         "EXPO_PUBLIC_SUPABASE_URL": "https://gwxdznwwwhvugbuhdwyy.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd3eGR6bnd3d2h2dWdidWhkd3l5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIxNzIzMTksImV4cCI6MjA4Nzc0ODMxOX0.FHQrIvw2iX3-2pK4RCrJXW01yoPuOK8oViDu9lOpnsY",
         "EXPO_PUBLIC_API_URL": "https://app.policypilot360.com"
-      }
+      },
+      "channel": "development"
     },
     "preview": {
       "distribution": "internal",
@@ -21,14 +22,16 @@
         "EXPO_PUBLIC_SUPABASE_URL": "https://gwxdznwwwhvugbuhdwyy.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd3eGR6bnd3d2h2dWdidWhkd3l5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIxNzIzMTksImV4cCI6MjA4Nzc0ODMxOX0.FHQrIvw2iX3-2pK4RCrJXW01yoPuOK8oViDu9lOpnsY",
         "EXPO_PUBLIC_API_URL": "https://app.policypilot360.com"
-      }
+      },
+      "channel": "preview"
     },
     "production": {
       "env": {
         "EXPO_PUBLIC_SUPABASE_URL": "https://gwxdznwwwhvugbuhdwyy.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd3eGR6bnd3d2h2dWdidWhkd3l5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIxNzIzMTksImV4cCI6MjA4Nzc0ODMxOX0.FHQrIvw2iX3-2pK4RCrJXW01yoPuOK8oViDu9lOpnsY",
         "EXPO_PUBLIC_API_URL": "https://app.policypilot360.com"
-      }
+      },
+      "channel": "production"
     }
   },
   "submit": {

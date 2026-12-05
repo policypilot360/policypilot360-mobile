@@ -8,7 +8,7 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Spacing } from '@/constants/theme';
 import { fetchReviews, updateReview } from '@/lib/api';
 import type { AnnualReview } from '@/types';
-import { format } from 'date-fns';
+import { safeFormat } from '@/lib/utils';
 
 export default function ReviewsScreen() {
   const { colors } = useColorScheme();
@@ -20,7 +20,7 @@ export default function ReviewsScreen() {
     try {
       const result = await fetchReviews();
       setReviews(result.reviews || []);
-    } catch {} finally { setIsLoading(false); }
+    } catch (error) { console.error('Failed to load reviews:', error); } finally { setIsLoading(false); }
   }, []);
 
   useEffect(() => { loadReviews(); }, []);
@@ -53,7 +53,7 @@ export default function ReviewsScreen() {
         </Text>
         <Text variant="caption" muted>{item.policy?.carrier} - #{item.policy?.policy_number}</Text>
         {item.scheduled_date && (
-          <Text variant="caption" muted>Scheduled: {format(new Date(item.scheduled_date), 'MMM d, yyyy')}</Text>
+          <Text variant="caption" muted>Scheduled: {safeFormat(item.scheduled_date, 'MMM d, yyyy')}</Text>
         )}
       </View>
       <View style={styles.rightCol}>

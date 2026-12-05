@@ -24,7 +24,7 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Spacing } from '@/constants/theme';
 import { fetchContact, deleteContact, updateContact } from '@/lib/api';
 import type { Contact, ContactType } from '@/types';
-import { format } from 'date-fns';
+import { safeFormat } from '@/lib/utils';
 
 export default function ContactDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -321,7 +321,7 @@ export default function ContactDetailScreen() {
           />
         )}
         {contact.date_of_birth && (
-          <InfoRow icon="gift-outline" label="Birthday" value={format(new Date(contact.date_of_birth), 'MMM d, yyyy')} />
+          <InfoRow icon="gift-outline" label="Birthday" value={safeFormat(contact.date_of_birth, 'MMM d, yyyy')} />
         )}
         {contact.source && (
           <InfoRow icon="arrow-redo-outline" label="Source" value={contact.source} />
@@ -335,7 +335,7 @@ export default function ContactDetailScreen() {
           {contact.policies.map((policy) => (
             <TouchableOpacity
               key={policy.id}
-              onPress={() => router.push(`/(tabs)/policies/${policy.id}`)}
+              onPress={() => router.push({ pathname: '/(tabs)/policies/[id]', params: { id: policy.id } })}
               style={[styles.policyRow, { borderBottomColor: colors.border }]}
             >
               <View style={styles.policyInfo}>
@@ -362,10 +362,10 @@ export default function ContactDetailScreen() {
       {/* Metadata */}
       <Card style={styles.section}>
         <Text variant="caption" muted>
-          Created {format(new Date(contact.created_at), 'MMM d, yyyy')}
+          Created {safeFormat(contact.created_at, 'MMM d, yyyy')}
         </Text>
         <Text variant="caption" muted>
-          Last updated {format(new Date(contact.updated_at), 'MMM d, yyyy')}
+          Last updated {safeFormat(contact.updated_at, 'MMM d, yyyy')}
         </Text>
       </Card>
 

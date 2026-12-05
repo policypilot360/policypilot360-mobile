@@ -53,7 +53,7 @@ export default function ContactsListScreen() {
     return (
       <TouchableOpacity
         style={[styles.contactRow, { borderBottomColor: colors.border }]}
-        onPress={() => router.push(`/(tabs)/contacts/${item.id}`)}
+        onPress={() => router.push({ pathname: '/(tabs)/contacts/[id]', params: { id: item.id } })}
         activeOpacity={0.7}
       >
         <Avatar name={`${item.first_name} ${item.last_name}`} size={44} />
@@ -121,6 +121,14 @@ export default function ContactsListScreen() {
       />
 
       <TouchableOpacity
+        style={[styles.fabScan, { backgroundColor: colors.info }]}
+        onPress={() => router.push('/(tabs)/contacts/scan')}
+        activeOpacity={0.8}
+      >
+        <Ionicons name="camera" size={24} color="white" />
+      </TouchableOpacity>
+
+      <TouchableOpacity
         style={[styles.fab, { backgroundColor: colors.primary }]}
         onPress={() => router.push('/(tabs)/contacts/new')}
         activeOpacity={0.8}
@@ -155,6 +163,21 @@ const styles = StyleSheet.create({
   },
   contactName: { fontWeight: '600' },
   chevron: { marginLeft: Spacing.sm },
+  fabScan: {
+    position: 'absolute',
+    bottom: 86,
+    right: 20,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
   fab: {
     position: 'absolute',
     bottom: 20,

@@ -42,7 +42,7 @@ export default function NewPolicyScreen() {
     try {
       const result = await fetchContacts({ type: 'client' });
       setContacts(result.contacts || []);
-    } catch {}
+    } catch (error) { console.error('Failed to load contacts:', error); }
   };
 
   const update = (field: string, value: string) => {

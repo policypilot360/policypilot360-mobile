@@ -17,7 +17,6 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Spacing } from '@/constants/theme';
 import { fetchPolicies } from '@/lib/api';
 import type { Policy } from '@/types';
-import { format } from 'date-fns';
 
 export default function PoliciesListScreen() {
   const { colors } = useColorScheme();
@@ -50,7 +49,7 @@ export default function PoliciesListScreen() {
     return (
       <TouchableOpacity
         style={[styles.row, { borderBottomColor: colors.border }]}
-        onPress={() => router.push(`/(tabs)/policies/${item.id}`)}
+        onPress={() => router.push({ pathname: '/(tabs)/policies/[id]', params: { id: item.id } })}
         activeOpacity={0.7}
       >
         <View style={[styles.typeIcon, { backgroundColor: item.type === 'insurance' ? '#3b82f620' : '#8b5cf620' }]}>

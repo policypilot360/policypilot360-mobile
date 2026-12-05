@@ -1,156 +1,239 @@
 <!DOCTYPE html>
 <html>
-<head><title>Generate App Icons</title></head>
+<head>
+  <title>PolicyPilot360 — App Icon Generator</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; padding: 40px; background: #f5f5f5; }
+    h1 { color: #1a1a2e; }
+    .icon-section { background: white; border-radius: 16px; padding: 24px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .icon-section h3 { margin-top: 0; }
+    .icon-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    canvas { border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .download-btn { display: inline-block; margin-top: 12px; padding: 8px 20px; background: #2563EB; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; text-decoration: none; }
+    .download-btn:hover { background: #1d4ed8; }
+    .info { color: #666; font-size: 13px; margin-top: 4px; }
+  </style>
+</head>
 <body>
-<canvas id="icon" width="1024" height="1024"></canvas>
-<canvas id="adaptive" width="1024" height="1024"></canvas>
-<canvas id="splash" width="1284" height="2778"></canvas>
-<canvas id="favicon" width="48" height="48"></canvas>
-<canvas id="notification" width="96" height="96"></canvas>
-<script>
-// App Icon (1024x1024)
-function drawIcon(ctx, size) {
-  // Background
-  ctx.fillStyle = '#1a1a2e';
-  ctx.fillRect(0, 0, size, size);
+  <h1>PolicyPilot360 — App Icon Generator</h1>
+  <p>Click the download button under each icon to save it, then place the files in <code>assets/images/</code></p>
 
+  <div class="icon-section">
+    <h3>App Icon (icon.png) — 1024x1024</h3>
+    <p class="info">Used for App Store, Google Play, and home screen</p>
+    <div class="icon-row">
+      <canvas id="icon" width="1024" height="1024"></canvas>
+      <div>
+        <img id="icon-preview" width="120" style="border-radius:24px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+        <br><br>
+        <button class="download-btn" onclick="download('icon', 'icon.png')">Download icon.png</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="icon-section">
+    <h3>Adaptive Icon (adaptive-icon.png) — 1024x1024</h3>
+    <p class="info">Android adaptive icon foreground layer</p>
+    <div class="icon-row">
+      <canvas id="adaptive" width="1024" height="1024"></canvas>
+      <div>
+        <img id="adaptive-preview" width="120" style="border-radius:24px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+        <br><br>
+        <button class="download-btn" onclick="download('adaptive', 'adaptive-icon.png')">Download adaptive-icon.png</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="icon-section">
+    <h3>Splash Icon (splash-icon.png) — 400x400</h3>
+    <p class="info">Shown on the splash/loading screen</p>
+    <div class="icon-row">
+      <canvas id="splash" width="400" height="400"></canvas>
+      <div>
+        <img id="splash-preview" width="120" style="border-radius:24px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+        <br><br>
+        <button class="download-btn" onclick="download('splash', 'splash-icon.png')">Download splash-icon.png</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="icon-section">
+    <h3>Favicon (favicon.png) — 48x48</h3>
+    <p class="info">Browser favicon for web version</p>
+    <div class="icon-row">
+      <canvas id="favicon" width="48" height="48"></canvas>
+      <div>
+        <img id="favicon-preview" width="48" style="border-radius:8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+        <br><br>
+        <button class="download-btn" onclick="download('favicon', 'favicon.png')">Download favicon.png</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="icon-section">
+    <h3>Notification Icon (notification-icon.png) — 96x96</h3>
+    <p class="info">Shown in push notifications</p>
+    <div class="icon-row">
+      <canvas id="notification" width="96" height="96"></canvas>
+      <div>
+        <img id="notification-preview" width="96" style="border-radius:16px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+        <br><br>
+        <button class="download-btn" onclick="download('notification', 'notification-icon.png')">Download notification-icon.png</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+function drawLogo(ctx, size, options = {}) {
+  const { transparent = false, iconOnly = false } = options;
   const cx = size / 2;
   const cy = size / 2;
-  const r = size * 0.35;
+
+  // Background
+  if (!transparent) {
+    // Rounded rect background
+    const radius = size * 0.18;
+    ctx.fillStyle = '#1a1a2e';
+    ctx.beginPath();
+    ctx.moveTo(radius, 0);
+    ctx.lineTo(size - radius, 0);
+    ctx.quadraticCurveTo(size, 0, size, radius);
+    ctx.lineTo(size, size - radius);
+    ctx.quadraticCurveTo(size, size, size - radius, size);
+    ctx.lineTo(radius, size);
+    ctx.quadraticCurveTo(0, size, 0, size - radius);
+    ctx.lineTo(0, radius);
+    ctx.quadraticCurveTo(0, 0, radius, 0);
+    ctx.closePath();
+    ctx.fill();
+  }
 
   // Gradient
-  const grad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+  const grad = ctx.createLinearGradient(cx - size * 0.3, cy - size * 0.3, cx + size * 0.3, cy + size * 0.3);
   grad.addColorStop(0, '#2563EB');
   grad.addColorStop(1, '#4F46E5');
 
   // Outer dotted circle
-  ctx.strokeStyle = '#2563EB';
-  ctx.lineWidth = size * 0.008;
-  ctx.globalAlpha = 0.5;
-  ctx.setLineDash([size * 0.015, size * 0.01]);
+  const outerR = size * 0.38;
+  ctx.strokeStyle = '#4F46E5';
+  ctx.lineWidth = size * 0.006;
+  ctx.globalAlpha = 0.4;
+  const dashLen = size * 0.018;
+  const gapLen = size * 0.012;
+  ctx.setLineDash([dashLen, gapLen]);
   ctx.beginPath();
-  ctx.arc(cx, cy, size * 0.42, 0, Math.PI * 2);
+  ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
   ctx.stroke();
   ctx.globalAlpha = 1;
   ctx.setLineDash([]);
 
-  // Inner circle
+  // Inner filled circle
+  const innerR = size * 0.30;
   ctx.fillStyle = grad;
   ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
   ctx.fill();
 
-  // Airplane
-  ctx.fillStyle = 'white';
+  // Subtle inner shadow
+  const innerGrad = ctx.createRadialGradient(cx, cy - innerR * 0.3, 0, cx, cy, innerR);
+  innerGrad.addColorStop(0, 'rgba(255,255,255,0.15)');
+  innerGrad.addColorStop(1, 'rgba(0,0,0,0.1)');
+  ctx.fillStyle = innerGrad;
   ctx.beginPath();
-  const s = r * 0.55;
-  ctx.moveTo(cx, cy - s);
-  ctx.lineTo(cx + s * 0.15, cy - s * 0.1);
-  ctx.lineTo(cx + s * 0.6, cy - s * 0.1);
-  ctx.lineTo(cx + s * 0.15, cy + s * 0.1);
-  ctx.lineTo(cx + s * 0.3, cy + s * 0.5);
-  ctx.lineTo(cx, cy + s * 0.3);
-  ctx.lineTo(cx - s * 0.3, cy + s * 0.5);
-  ctx.lineTo(cx - s * 0.15, cy + s * 0.1);
-  ctx.lineTo(cx - s * 0.6, cy - s * 0.1);
-  ctx.lineTo(cx - s * 0.15, cy - s * 0.1);
+  ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Airplane icon (compass/navigation style)
+  ctx.fillStyle = 'white';
+  ctx.shadowColor = 'rgba(0,0,0,0.2)';
+  ctx.shadowBlur = size * 0.01;
+  const s = innerR * 0.6;
+
+  ctx.beginPath();
+  // Top point (nose)
+  ctx.moveTo(cx, cy - s * 0.85);
+  // Right wing top
+  ctx.lineTo(cx + s * 0.12, cy - s * 0.2);
+  // Right wing tip
+  ctx.lineTo(cx + s * 0.7, cy + s * 0.05);
+  // Right wing bottom
+  ctx.lineTo(cx + s * 0.15, cy + s * 0.15);
+  // Right tail tip
+  ctx.lineTo(cx + s * 0.35, cy + s * 0.6);
+  // Tail center
+  ctx.lineTo(cx, cy + s * 0.4);
+  // Left tail tip
+  ctx.lineTo(cx - s * 0.35, cy + s * 0.6);
+  // Left wing bottom
+  ctx.lineTo(cx - s * 0.15, cy + s * 0.15);
+  // Left wing tip
+  ctx.lineTo(cx - s * 0.7, cy + s * 0.05);
+  // Left wing top
+  ctx.lineTo(cx - s * 0.12, cy - s * 0.2);
   ctx.closePath();
   ctx.fill();
+  ctx.shadowBlur = 0;
 
-  // Cardinal dots
-  const dotR = size * 0.025;
-  const dotDist = size * 0.46;
+  // Cardinal direction dots
+  const dotR = size * 0.018;
+  const dotDist = size * 0.42;
   ctx.fillStyle = grad;
-  [[cx, cy - dotDist], [cx, cy + dotDist], [cx + dotDist, cy], [cx - dotDist, cy]].forEach(([x, y]) => {
+  const dots = [
+    [cx, cy - dotDist],  // North
+    [cx, cy + dotDist],  // South
+    [cx + dotDist, cy],  // East
+    [cx - dotDist, cy],  // West
+  ];
+  dots.forEach(([x, y]) => {
     ctx.beginPath();
     ctx.arc(x, y, dotR, 0, Math.PI * 2);
     ctx.fill();
   });
+
+  // Small accent dots (NE, NW, SE, SW)
+  const smallDotR = size * 0.008;
+  const smallDotDist = size * 0.40;
+  ctx.globalAlpha = 0.4;
+  const diag = smallDotDist * 0.707; // cos(45°)
+  const smallDots = [
+    [cx + diag, cy - diag],
+    [cx - diag, cy - diag],
+    [cx + diag, cy + diag],
+    [cx - diag, cy + diag],
+  ];
+  smallDots.forEach(([x, y]) => {
+    ctx.beginPath();
+    ctx.arc(x, y, smallDotR, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
 }
 
-// Main icon
-const iconCanvas = document.getElementById('icon');
-drawIcon(iconCanvas.getContext('2d'), 1024);
+// Generate all icons
+const configs = [
+  { id: 'icon', size: 1024 },
+  { id: 'adaptive', size: 1024 },
+  { id: 'splash', size: 400 },
+  { id: 'favicon', size: 48 },
+  { id: 'notification', size: 96 },
+];
 
-// Adaptive icon (Android - icon centered on larger canvas with padding)
-const adaptiveCanvas = document.getElementById('adaptive');
-const actx = adaptiveCanvas.getContext('2d');
-actx.fillStyle = '#1a1a2e';
-actx.fillRect(0, 0, 1024, 1024);
-drawIcon(actx, 1024);
+configs.forEach(({ id, size }) => {
+  const canvas = document.getElementById(id);
+  const ctx = canvas.getContext('2d');
+  drawLogo(ctx, size);
+  // Set preview
+  const preview = document.getElementById(id + '-preview');
+  if (preview) preview.src = canvas.toDataURL('image/png');
+});
 
-// Splash screen
-const splashCanvas = document.getElementById('splash');
-const sctx = splashCanvas.getContext('2d');
-sctx.fillStyle = '#1a1a2e';
-sctx.fillRect(0, 0, 1284, 2778);
-drawIcon(sctx, 300);
-// Redraw centered
-sctx.clearRect(0, 0, 1284, 2778);
-sctx.fillStyle = '#1a1a2e';
-sctx.fillRect(0, 0, 1284, 2778);
-// Draw icon in center
-const splashIconSize = 280;
-sctx.save();
-sctx.translate(1284/2 - splashIconSize/2, 2778/2 - splashIconSize/2 - 100);
-// Simplified centered icon
-const sg = sctx.createLinearGradient(0, 0, splashIconSize, splashIconSize);
-sg.addColorStop(0, '#2563EB');
-sg.addColorStop(1, '#4F46E5');
-sctx.fillStyle = sg;
-sctx.beginPath();
-sctx.arc(splashIconSize/2, splashIconSize/2, splashIconSize * 0.4, 0, Math.PI * 2);
-sctx.fill();
-// Airplane on splash
-sctx.fillStyle = 'white';
-const scx = splashIconSize/2, scy = splashIconSize/2, ss = splashIconSize * 0.22;
-sctx.beginPath();
-sctx.moveTo(scx, scy - ss);
-sctx.lineTo(scx + ss*0.15, scy - ss*0.1);
-sctx.lineTo(scx + ss*0.6, scy - ss*0.1);
-sctx.lineTo(scx + ss*0.15, scy + ss*0.1);
-sctx.lineTo(scx + ss*0.3, scy + ss*0.5);
-sctx.lineTo(scx, scy + ss*0.3);
-sctx.lineTo(scx - ss*0.3, scy + ss*0.5);
-sctx.lineTo(scx - ss*0.15, scy + ss*0.1);
-sctx.lineTo(scx - ss*0.6, scy - ss*0.1);
-sctx.lineTo(scx - ss*0.15, scy - ss*0.1);
-sctx.closePath();
-sctx.fill();
-sctx.restore();
-// Text
-sctx.fillStyle = 'white';
-sctx.font = 'bold 48px -apple-system, system-ui, sans-serif';
-sctx.textAlign = 'center';
-sctx.fillText('PolicyPilot360', 1284/2, 2778/2 + 120);
-
-// Notification icon
-const notifCanvas = document.getElementById('notification');
-const nctx = notifCanvas.getContext('2d');
-nctx.fillStyle = 'transparent';
-nctx.clearRect(0, 0, 96, 96);
-drawIcon(nctx, 96);
-
-// Download helper
-function download(canvas, name) {
-  const a = document.createElement('a');
-  a.download = name;
-  a.href = canvas.toDataURL('image/png');
-  a.click();
+function download(canvasId, filename) {
+  const canvas = document.getElementById(canvasId);
+  const link = document.createElement('a');
+  link.download = filename;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
 }
-
-document.body.innerHTML += '<div style="padding:20px;font-family:system-ui">';
-document.body.innerHTML += '<h2>App Icons Generated</h2>';
-document.body.innerHTML += '<p>Right-click each image and "Save As" to download:</p>';
-document.body.innerHTML += '<h3>App Icon (1024x1024)</h3>';
-document.body.innerHTML += '<img src="' + iconCanvas.toDataURL() + '" width="200"><br><br>';
-document.body.innerHTML += '<h3>Adaptive Icon (1024x1024)</h3>';
-document.body.innerHTML += '<img src="' + adaptiveCanvas.toDataURL() + '" width="200"><br><br>';
-document.body.innerHTML += '<h3>Splash Screen (1284x2778)</h3>';
-document.body.innerHTML += '<img src="' + splashCanvas.toDataURL() + '" width="150"><br><br>';
-document.body.innerHTML += '<h3>Notification Icon (96x96)</h3>';
-document.body.innerHTML += '<img src="' + notifCanvas.toDataURL() + '" width="96"><br>';
-document.body.innerHTML += '</div>';
 </script>
 </body>
 </html>

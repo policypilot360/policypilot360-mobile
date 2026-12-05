@@ -1,4 +1,5 @@
-import { Stack } from 'expo-router';
+import { Stack, useSegments, router } from 'expo-router';
+import { useEffect } from 'react';
 import { useColorScheme } from '@/hooks/useColorScheme';
 
 export default function MoreLayout() {
@@ -14,20 +15,20 @@ export default function MoreLayout() {
       }}
     >
       <Stack.Screen name="index" options={{ title: 'More' }} />
-      <Stack.Screen name="classes/index" options={{ title: 'Classes' }} />
-      <Stack.Screen name="classes/[id]" options={{ title: 'Class Details' }} />
+      <Stack.Screen name="agents/index" options={{ title: 'Team' }} />
+      <Stack.Screen name="analytics/index" options={{ title: 'Analytics' }} />
       <Stack.Screen name="bookings/index" options={{ title: 'Bookings' }} />
       <Stack.Screen name="campaigns/index" options={{ title: 'Campaigns' }} />
       <Stack.Screen name="campaigns/[id]" options={{ title: 'Campaign Details' }} />
+      <Stack.Screen name="classes/index" options={{ title: 'Classes' }} />
+      <Stack.Screen name="classes/[id]" options={{ title: 'Class Details' }} />
       <Stack.Screen name="newsletters/index" options={{ title: 'Newsletters' }} />
-      <Stack.Screen name="reviews/index" options={{ title: 'Annual Reviews' }} />
-      <Stack.Screen name="agents/index" options={{ title: 'Team' }} />
       <Stack.Screen name="recruits/index" options={{ title: 'Recruits' }} />
       <Stack.Screen name="recruits/[id]" options={{ title: 'Recruit Details' }} />
-      <Stack.Screen name="training/index" options={{ title: 'Training' }} />
-      <Stack.Screen name="analytics/index" options={{ title: 'Analytics' }} />
-      <Stack.Screen name="social/index" options={{ title: 'Social Media' }} />
+      <Stack.Screen name="reviews/index" options={{ title: 'Annual Reviews' }} />
       <Stack.Screen name="settings/index" options={{ title: 'Settings' }} />
+      <Stack.Screen name="social/index" options={{ title: 'Social Media' }} />
+      <Stack.Screen name="training/index" options={{ title: 'Training' }} />
     </Stack>
   );
 }

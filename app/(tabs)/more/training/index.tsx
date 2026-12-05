@@ -18,7 +18,7 @@ export default function TrainingScreen() {
     try {
       const data = await fetchTrainingResources();
       setResources(Array.isArray(data) ? data : []);
-    } catch {} finally { setIsLoading(false); }
+    } catch (error) { console.error('Failed to load training:', error); } finally { setIsLoading(false); }
   }, []);
 
   useEffect(() => { loadResources(); }, []);

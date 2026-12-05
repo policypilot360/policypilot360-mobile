@@ -10,7 +10,7 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Spacing } from '@/constants/theme';
 import { fetchPolicy } from '@/lib/api';
 import type { Policy } from '@/types';
-import { format } from 'date-fns';
+import { safeFormat } from '@/lib/utils';
 
 export default function PolicyDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -64,10 +64,10 @@ export default function PolicyDetailScreen() {
         <DetailRow label="Carrier" value={policy.carrier} />
         <DetailRow label="Policy Number" value={policy.policy_number} />
         {policy.face_value && <DetailRow label="Face Value" value={`$${Number(policy.face_value).toLocaleString()}`} />}
-        <DetailRow label="Issue Date" value={format(new Date(policy.issue_date), 'MMM d, yyyy')} />
-        <DetailRow label="Anniversary Date" value={format(new Date(policy.anniversary_date), 'MMM d, yyyy')} />
-        {policy.renewal_date && <DetailRow label="Renewal Date" value={format(new Date(policy.renewal_date), 'MMM d, yyyy')} />}
-        {policy.conversion_due_date && <DetailRow label="Conversion Due" value={format(new Date(policy.conversion_due_date), 'MMM d, yyyy')} />}
+        <DetailRow label="Issue Date" value={safeFormat(policy.issue_date, 'MMM d, yyyy')} />
+        <DetailRow label="Anniversary Date" value={safeFormat(policy.anniversary_date, 'MMM d, yyyy')} />
+        {policy.renewal_date && <DetailRow label="Renewal Date" value={safeFormat(policy.renewal_date, 'MMM d, yyyy')} />}
+        {policy.conversion_due_date && <DetailRow label="Conversion Due" value={safeFormat(policy.conversion_due_date, 'MMM d, yyyy')} />}
       </Card>
 
       {policy.contact && (

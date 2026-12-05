@@ -10,7 +10,7 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Spacing } from '@/constants/theme';
 import { fetchInboxEmail, markInboxRead } from '@/lib/api';
 import type { InboxEmail } from '@/types';
-import { format } from 'date-fns';
+import { safeFormat } from '@/lib/utils';
 
 export default function InboxEmailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -23,8 +23,8 @@ export default function InboxEmailScreen() {
     try {
       const data = await fetchInboxEmail(id);
       setEmail(data);
-      if (!data.read) {
-        await markInboxRead(id);
+      if (data.status === 'new') {
+        await markInboxRead(id).catch(() => {});
       }
     } catch {
       Alert.alert('Error', 'Failed to load email.');
@@ -59,7 +59,7 @@ export default function InboxEmailScreen() {
         <View style={styles.metaRow}>
           <Ionicons name="time-outline" size={16} color={colors.mutedForeground} />
           <Text variant="caption" muted style={styles.metaText}>
-            {format(new Date(email.created_at), 'EEEE, MMMM d, yyyy h:mm a')}
+            {safeFormat(email.created_at, 'EEEE, MMMM d, yyyy h:mm a')}
           </Text>
         </View>
       </Card>

@@ -9,7 +9,7 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Spacing } from '@/constants/theme';
 import { fetchClasses } from '@/lib/api';
 import type { Class } from '@/types';
-import { format } from 'date-fns';
+import { safeFormat } from '@/lib/utils';
 
 export default function ClassesScreen() {
   const { colors } = useColorScheme();
@@ -21,7 +21,7 @@ export default function ClassesScreen() {
     try {
       const result = await fetchClasses();
       setClasses(result.classes || []);
-    } catch { } finally { setIsLoading(false); }
+    } catch (error) { console.error('Failed to load classes:', error); } finally { setIsLoading(false); }
   }, []);
 
   useEffect(() => { loadClasses(); }, []);
@@ -39,7 +39,7 @@ export default function ClassesScreen() {
   const renderClass = ({ item }: { item: Class }) => (
     <TouchableOpacity
       style={[styles.row, { borderBottomColor: colors.border }]}
-      onPress={() => router.push(`/(tabs)/more/classes/${item.id}`)}
+      onPress={() => router.push({ pathname: '/(tabs)/more/classes/[id]', params: { id: item.id } })}
       activeOpacity={0.7}
     >
       <View style={[styles.icon, { backgroundColor: item.type === 'virtual' ? '#3b82f620' : '#22c55e20' }]}>
@@ -49,7 +49,7 @@ export default function ClassesScreen() {
       <View style={styles.info}>
         <Text variant="body" style={styles.title}>{item.title}</Text>
         <Text variant="caption" muted>
-          {format(new Date(item.scheduled_at), 'MMM d, yyyy h:mm a')}
+          {safeFormat(item.scheduled_at, 'MMM d, yyyy h:mm a')}
         </Text>
         {item._count && <Text variant="caption" muted>{item._count.invitations} invitations</Text>}
       </View>

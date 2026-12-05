@@ -17,7 +17,7 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Spacing, BorderRadius } from '@/constants/theme';
 import { fetchSmsConversation, sendSmsMessage } from '@/lib/api';
 import type { SmsConversation, SmsMessage } from '@/types';
-import { format } from 'date-fns';
+import { safeFormat } from '@/lib/utils';
 
 export default function ConversationScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -82,7 +82,7 @@ export default function ConversationScreen() {
           </Text>
         </View>
         <Text variant="caption" muted style={styles.time}>
-          {format(new Date(item.sent_at), 'h:mm a')}
+          {safeFormat(item.created_at, 'h:mm a')}
         </Text>
       </View>
     );

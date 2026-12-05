@@ -8,7 +8,7 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Spacing } from '@/constants/theme';
 import { fetchSocialPosts } from '@/lib/api';
 import type { SocialPost } from '@/types';
-import { format } from 'date-fns';
+import { safeFormat } from '@/lib/utils';
 
 const platformIcon: Record<string, { name: React.ComponentProps<typeof Ionicons>['name']; color: string }> = {
   facebook: { name: 'logo-facebook', color: '#1877f2' },
@@ -26,7 +26,7 @@ export default function SocialScreen() {
     try {
       const result = await fetchSocialPosts();
       setPosts(result.posts || []);
-    } catch {} finally { setIsLoading(false); }
+    } catch (error) { console.error('Failed to load social posts:', error); } finally { setIsLoading(false); }
   }, []);
 
   useEffect(() => { loadPosts(); }, []);
@@ -42,9 +42,9 @@ export default function SocialScreen() {
           <Text variant="body" numberOfLines={2}>{item.content}</Text>
           <Text variant="caption" muted>
             {item.published_at
-              ? `Published ${format(new Date(item.published_at), 'MMM d, yyyy h:mm a')}`
+              ? `Published ${safeFormat(item.published_at, 'MMM d, yyyy h:mm a')}`
               : item.scheduled_at
-                ? `Scheduled ${format(new Date(item.scheduled_at), 'MMM d, yyyy h:mm a')}`
+                ? `Scheduled ${safeFormat(item.scheduled_at, 'MMM d, yyyy h:mm a')}`
                 : 'Draft'}
           </Text>
         </View>

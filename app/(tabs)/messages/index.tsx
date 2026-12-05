@@ -16,7 +16,7 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Spacing } from '@/constants/theme';
 import { fetchSmsConversations } from '@/lib/api';
 import type { SmsConversation } from '@/types';
-import { format, isToday, isYesterday } from 'date-fns';
+import { formatRelativeTime } from '@/lib/utils';
 
 export default function MessagesScreen() {
   const { colors } = useColorScheme();
@@ -29,7 +29,8 @@ export default function MessagesScreen() {
     try {
       const data = await fetchSmsConversations();
       setConversations(Array.isArray(data) ? data : []);
-    } catch {
+    } catch (error) {
+      console.error('Failed to load conversations:', error);
     } finally {
       setIsLoading(false);
     }
@@ -39,23 +40,16 @@ export default function MessagesScreen() {
     loadConversations();
   }, []);
 
-  const formatTime = (dateStr?: string) => {
-    if (!dateStr) return '';
-    const date = new Date(dateStr);
-    if (isToday(date)) return format(date, 'h:mm a');
-    if (isYesterday(date)) return 'Yesterday';
-    return format(date, 'MMM d');
-  };
 
   const renderConversation = ({ item }: { item: SmsConversation }) => {
     const contactName = item.contact
       ? `${item.contact.first_name} ${item.contact.last_name}`
-      : item.phone_number;
+      : 'Unknown';
 
     return (
       <TouchableOpacity
         style={[styles.row, { borderBottomColor: colors.border }]}
-        onPress={() => router.push(`/(tabs)/messages/conversation/${item.id}`)}
+        onPress={() => router.push({ pathname: '/(tabs)/messages/conversation/[id]', params: { id: item.id } })}
         activeOpacity={0.7}
       >
         <Avatar name={contactName} size={48} />
@@ -64,10 +58,10 @@ export default function MessagesScreen() {
             <Text variant="body" style={[styles.name, item.unread_count > 0 && styles.bold]}>
               {contactName}
             </Text>
-            <Text variant="caption" muted>{formatTime(item.last_message_at)}</Text>
+            <Text variant="caption" muted>{formatRelativeTime(item.last_message_at)}</Text>
           </View>
           <Text variant="caption" muted numberOfLines={1}>
-            {item.phone_number}
+            {item.contact?.phone || item.last_message_preview || item.channel}
           </Text>
         </View>
         {item.unread_count > 0 && (

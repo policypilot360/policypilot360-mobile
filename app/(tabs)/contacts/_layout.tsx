@@ -15,6 +15,7 @@ export default function ContactsLayout() {
       <Stack.Screen name="index" options={{ title: 'Contacts' }} />
       <Stack.Screen name="[id]" options={{ title: 'Contact Details' }} />
       <Stack.Screen name="new" options={{ title: 'New Contact', presentation: 'modal' }} />
+      <Stack.Screen name="scan" options={{ title: 'Scan Contact', presentation: 'modal' }} />
     </Stack>
   );
 }

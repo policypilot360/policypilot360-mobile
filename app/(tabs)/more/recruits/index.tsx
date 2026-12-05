@@ -32,7 +32,7 @@ export default function RecruitsScreen() {
     try {
       const result = await fetchRecruits();
       setRecruits(result.recruits || []);
-    } catch {} finally { setIsLoading(false); }
+    } catch (error) { console.error('Failed to load recruits:', error); } finally { setIsLoading(false); }
   }, []);
 
   useEffect(() => { loadRecruits(); }, []);
@@ -42,7 +42,7 @@ export default function RecruitsScreen() {
     return (
       <TouchableOpacity
         style={[styles.row, { borderBottomColor: colors.border }]}
-        onPress={() => router.push(`/(tabs)/more/recruits/${item.id}`)}
+        onPress={() => router.push({ pathname: '/(tabs)/more/recruits/[id]', params: { id: item.id } })}
         activeOpacity={0.7}
       >
         <Avatar name={name} size={44} color="#f59e0b" />

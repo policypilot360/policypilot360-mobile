@@ -11,7 +11,7 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Spacing } from '@/constants/theme';
 import { fetchClass } from '@/lib/api';
 import type { Class } from '@/types';
-import { format } from 'date-fns';
+import { safeFormat } from '@/lib/utils';
 
 export default function ClassDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -48,11 +48,11 @@ export default function ClassDetailScreen() {
         <Text variant="h3" style={styles.sectionTitle}>Details</Text>
         <View style={styles.detailRow}>
           <Ionicons name="calendar" size={18} color={colors.mutedForeground} />
-          <Text variant="body" style={styles.detailText}>{format(new Date(cls.scheduled_at), 'EEEE, MMMM d, yyyy')}</Text>
+          <Text variant="body" style={styles.detailText}>{safeFormat(cls.scheduled_at, 'EEEE, MMMM d, yyyy')}</Text>
         </View>
         <View style={styles.detailRow}>
           <Ionicons name="time" size={18} color={colors.mutedForeground} />
-          <Text variant="body" style={styles.detailText}>{format(new Date(cls.scheduled_at), 'h:mm a')}</Text>
+          <Text variant="body" style={styles.detailText}>{safeFormat(cls.scheduled_at, 'h:mm a')}</Text>
         </View>
         <View style={styles.detailRow}>
           <Ionicons name={cls.type === 'virtual' ? 'videocam' : 'location'} size={18} color={colors.mutedForeground} />

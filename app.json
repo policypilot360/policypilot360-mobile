@@ -38,6 +38,15 @@
         "android.permission.CAMERA",
         "android.permission.RECORD_AUDIO",
         "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "CAMERA",
+        "READ_CONTACTS",
+        "USE_BIOMETRIC",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.USE_BIOMETRIC",
         "android.permission.USE_FINGERPRINT"
       ]
     },
@@ -76,6 +85,12 @@
         "projectId": "2840bd33-bb9e-4bd8-b172-720c8655bddd"
       }
     },
-    "owner": "policypilot360"
+    "owner": "policypilot360",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/2840bd33-bb9e-4bd8-b172-720c8655bddd"
+    }
   }
 }

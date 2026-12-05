@@ -20,7 +20,7 @@ export default function CampaignsScreen() {
     try {
       const result = await fetchCampaigns();
       setCampaigns(result.campaigns || []);
-    } catch {} finally { setIsLoading(false); }
+    } catch (error) { console.error('Failed to load campaigns:', error); } finally { setIsLoading(false); }
   }, []);
 
   useEffect(() => { loadCampaigns(); }, []);
@@ -28,7 +28,7 @@ export default function CampaignsScreen() {
   const renderCampaign = ({ item }: { item: Campaign }) => (
     <TouchableOpacity
       style={[styles.row, { borderBottomColor: colors.border }]}
-      onPress={() => router.push(`/(tabs)/more/campaigns/${item.id}`)}
+      onPress={() => router.push({ pathname: '/(tabs)/more/campaigns/[id]', params: { id: item.id } })}
       activeOpacity={0.7}
     >
       <View style={[styles.icon, { backgroundColor: '#14b8a620' }]}>

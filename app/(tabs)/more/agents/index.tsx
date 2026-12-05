@@ -19,7 +19,7 @@ export default function AgentsScreen() {
     try {
       const data = await fetchAgents();
       setAgents(Array.isArray(data) ? data : []);
-    } catch {} finally { setIsLoading(false); }
+    } catch (error) { console.error('Failed to load agents:', error); } finally { setIsLoading(false); }
   }, []);
 
   useEffect(() => { loadAgents(); }, []);

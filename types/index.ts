@@ -286,9 +286,11 @@ export interface SmsConversation {
   id: string;
   tenant_id: string;
   contact_id: string;
-  phone_number: string;
+  channel: string;
   last_message_at?: string;
+  last_message_preview?: string;
   unread_count: number;
+  blocked: boolean;
   contact?: Contact;
   messages?: SmsMessage[];
 }
@@ -296,10 +298,12 @@ export interface SmsConversation {
 export interface SmsMessage {
   id: string;
   conversation_id: string;
-  direction: CommDirection;
+  direction: string;
   body: string;
-  status: CommStatus;
-  sent_at: string;
+  from_number: string;
+  to_number: string;
+  status: string;
+  created_at: string;
 }
 
 export interface InboxEmail {

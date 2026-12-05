@@ -8,7 +8,7 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import { Spacing } from '@/constants/theme';
 import { fetchNewsletters } from '@/lib/api';
 import type { Newsletter } from '@/types';
-import { format } from 'date-fns';
+import { safeFormat } from '@/lib/utils';
 
 export default function NewslettersScreen() {
   const { colors } = useColorScheme();
@@ -20,7 +20,7 @@ export default function NewslettersScreen() {
     try {
       const result = await fetchNewsletters();
       setNewsletters(result.newsletters || []);
-    } catch {} finally { setIsLoading(false); }
+    } catch (error) { console.error('Failed to load newsletters:', error); } finally { setIsLoading(false); }
   }, []);
 
   useEffect(() => { loadNewsletters(); }, []);
@@ -33,7 +33,7 @@ export default function NewslettersScreen() {
       <View style={styles.info}>
         <Text variant="body" style={styles.subject}>{item.subject}</Text>
         <Text variant="caption" muted>
-          {item.sent_at ? `Sent ${format(new Date(item.sent_at), 'MMM d, yyyy')}` : item.scheduled_at ? `Scheduled ${format(new Date(item.scheduled_at), 'MMM d, yyyy')}` : 'Draft'}
+          {item.sent_at ? `Sent ${safeFormat(item.sent_at, 'MMM d, yyyy')}` : item.scheduled_at ? `Scheduled ${safeFormat(item.scheduled_at, 'MMM d, yyyy')}` : 'Draft'}
         </Text>
         {item._count && <Text variant="caption" muted>{item._count.subscribers} subscribers</Text>}
       </View>
