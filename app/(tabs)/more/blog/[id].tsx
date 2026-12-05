@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { View, ScrollView, StyleSheet, Image, TouchableOpacity, Linking, ActivityIndicator, useWindowDimensions } from 'react-native';
+import { View, ScrollView, StyleSheet, Image, TouchableOpacity, Linking, ActivityIndicator } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Text } from '@/components/ui/Text';
@@ -10,7 +10,6 @@ import { Spacing } from '@/constants/theme';
 import { fetchBlogPost } from '@/lib/api';
 import type { BlogPost } from '@/types';
 import { safeFormat } from '@/lib/utils';
-import { useWindowDimensions } from 'react-native';
 
 export default function BlogPostScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
