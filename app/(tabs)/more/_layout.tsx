@@ -32,6 +32,7 @@ export default function MoreLayout() {
       <Stack.Screen name="blog/index" options={{ title: 'Blog' }} />
       <Stack.Screen name="blog/[id]" options={{ title: 'Post' }} />
       <Stack.Screen name="support/index" options={{ title: 'Get Help' }} />
+      <Stack.Screen name="academy/index" options={{ title: 'Five Rings Academy' }} />
     </Stack>
   );
 }

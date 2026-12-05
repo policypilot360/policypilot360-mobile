@@ -37,7 +37,8 @@ const menuSections: { title: string; items: MenuItem[] }[] = [
     items: [
       { label: 'Team Members', icon: 'people-circle-outline', route: '/(tabs)/more/agents', color: '#22c55e' },
       { label: 'Recruitment', icon: 'person-add-outline', route: '/(tabs)/more/recruits', color: '#f59e0b' },
-      { label: 'Training', icon: 'book-outline', route: '/(tabs)/more/training', color: '#6366f1' },
+      { label: 'Five Rings Academy', icon: 'school-outline', route: '/(tabs)/more/academy', color: '#6366f1' },
+      { label: 'Training', icon: 'book-outline', route: '/(tabs)/more/training', color: '#8b5cf6' },
     ],
   },
   {
