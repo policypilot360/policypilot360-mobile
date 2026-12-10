@@ -1,4 +1,5 @@
 import { View, StyleSheet, ScrollView, Alert, TouchableOpacity, Linking } from 'react-native';
+import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Text } from '@/components/ui/Text';
 import { Card } from '@/components/ui/Card';
@@ -22,7 +23,7 @@ const VARIANT_OPTIONS: { value: ContactLabelConfig['variant']; label: string }[]
 
 export default function SettingsScreen() {
   const { colors } = useColorScheme();
-  const { user, tenant, loadUserProfile } = useAuthStore();
+  const { user, tenant, loadUserProfile, signOut, deleteAccount } = useAuthStore();
   const { labels, updateLabel, updateVariant, resetDefaults } = useContactLabelsStore();
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
@@ -57,6 +58,46 @@ export default function SettingsScreen() {
       { text: 'Cancel', style: 'cancel' },
       { text: 'Reset', onPress: resetDefaults },
     ]);
+  };
+
+  const handleSignOut = async () => {
+    await signOut();
+    router.replace('/(auth)/login');
+  };
+
+  const handleDeleteAccount = () => {
+    Alert.alert(
+      'Delete Account',
+      'This will permanently delete your account and all associated data. This action cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete My Account',
+          style: 'destructive',
+          onPress: () => {
+            Alert.alert(
+              'Are you sure?',
+              'Type "DELETE" to confirm. All your data will be permanently removed.',
+              [
+                { text: 'Cancel', style: 'cancel' },
+                {
+                  text: 'Yes, Delete Everything',
+                  style: 'destructive',
+                  onPress: async () => {
+                    try {
+                      await deleteAccount();
+                      router.replace('/(auth)/login');
+                    } catch (error) {
+                      Alert.alert('Error', (error as Error).message || 'Failed to delete account. Please try again.');
+                    }
+                  },
+                },
+              ]
+            );
+          },
+        },
+      ]
+    );
   };
 
   const labelKeys = Object.keys(labels);
@@ -172,6 +213,30 @@ export default function SettingsScreen() {
           <Text variant="caption" muted>{tenant?.id?.slice(0, 8)}...</Text>
         </View>
       </Card>
+
+      {/* Sign Out */}
+      <Card style={styles.section} padding={0}>
+        <TouchableOpacity
+          onPress={handleSignOut}
+          style={[styles.actionRow, { borderBottomColor: colors.border, borderBottomWidth: StyleSheet.hairlineWidth }]}
+          activeOpacity={0.7}
+        >
+          <Ionicons name="log-out-outline" size={20} color={colors.destructive} />
+          <Text variant="body" color={colors.destructive} style={styles.actionLabel}>Sign Out</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={handleDeleteAccount}
+          style={styles.actionRow}
+          activeOpacity={0.7}
+        >
+          <Ionicons name="trash-outline" size={20} color={colors.destructive} />
+          <Text variant="body" color={colors.destructive} style={styles.actionLabel}>Delete Account</Text>
+        </TouchableOpacity>
+      </Card>
+
+      <Text variant="caption" muted style={styles.deleteNote}>
+        Deleting your account permanently removes all your data and cannot be undone.
+      </Text>
     </ScrollView>
   );
 }
@@ -190,6 +255,22 @@ const styles = StyleSheet.create({
   labelRow: {
     paddingVertical: Spacing.md,
     borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  actionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.lg,
+  },
+  actionLabel: {
+    marginLeft: Spacing.sm,
+    fontWeight: '500',
+  },
+  deleteNote: {
+    textAlign: 'center',
+    paddingHorizontal: Spacing.lg,
+    marginTop: Spacing.xs,
+    marginBottom: Spacing['2xl'],
   },
   labelLeft: {
     marginBottom: Spacing.sm,

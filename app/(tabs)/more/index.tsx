@@ -59,8 +59,8 @@ export default function MoreScreen() {
   const { colors } = useColorScheme();
   const { user, tenant, signOut } = useAuthStore();
 
-  const handleSignOut = () => {
-    signOut();
+  const handleSignOut = async () => {
+    await signOut();
     router.replace('/(auth)/login');
   };
 

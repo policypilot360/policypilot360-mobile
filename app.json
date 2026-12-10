@@ -19,26 +19,19 @@
       "infoPlist": {
         "NSCameraUsageDescription": "PolicyPilot360 uses your camera to scan documents and business cards.",
         "NSContactsUsageDescription": "PolicyPilot360 can import contacts from your address book.",
-        "NSFaceIDUsageDescription": "Use Face ID to unlock PolicyPilot360 quickly and securely."
-      }
+        "NSFaceIDUsageDescription": "Use Face ID to unlock PolicyPilot360 quickly and securely.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "buildNumber": "7"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#1a1a2e"
       },
-      "versionCode": 6,
+      "versionCode": 7,
       "package": "com.policypilot360.app",
       "permissions": [
-        "CAMERA",
-        "READ_CONTACTS",
-        "USE_BIOMETRIC",
-        "RECEIVE_BOOT_COMPLETED",
-        "VIBRATE",
-        "android.permission.CAMERA",
-        "android.permission.RECORD_AUDIO",
-        "android.permission.USE_BIOMETRIC",
-        "android.permission.USE_FINGERPRINT",
         "CAMERA",
         "READ_CONTACTS",
         "USE_BIOMETRIC",

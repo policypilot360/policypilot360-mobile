@@ -22,6 +22,7 @@ interface AuthState {
   signInWithEmail: (email: string, password: string) => Promise<void>;
   signUpWithEmail: (email: string, password: string, fullName: string) => Promise<void>;
   signOut: () => Promise<void>;
+  deleteAccount: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   loadUserProfile: () => Promise<void>;
 }
@@ -76,6 +77,29 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   signOut: async () => {
+    await supabase.auth.signOut();
+    set({ session: null, user: null, tenant: null, isAuthenticated: false });
+  },
+
+  deleteAccount: async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.access_token) throw new Error('Not authenticated');
+
+    const API_URL = process.env.EXPO_PUBLIC_API_URL || 'https://app.policypilot360.com';
+    const response = await fetch(`${API_URL}/api/user/delete`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.access_token}`,
+      },
+    });
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      throw new Error(data.error || 'Failed to delete account');
+    }
+
+    // Clean up local auth state
     await supabase.auth.signOut();
     set({ session: null, user: null, tenant: null, isAuthenticated: false });
   },
