@@ -53,6 +53,15 @@ export default function TabLayout() {
           headerShown: false,
           tabBarIcon: ({ color, size }) => <TabIcon name="people-outline" color={color} size={size} />,
         }}
+        listeners={({ navigation }) => ({
+          tabPress: (e) => {
+            const state = navigation.getState();
+            if (state.routes[state.index].name === 'contacts') {
+              e.preventDefault();
+              navigation.navigate('contacts', { screen: 'index' });
+            }
+          },
+        })}
       />
       <Tabs.Screen
         name="policies"
@@ -61,6 +70,15 @@ export default function TabLayout() {
           headerShown: false,
           tabBarIcon: ({ color, size }) => <TabIcon name="document-text-outline" color={color} size={size} />,
         }}
+        listeners={({ navigation }) => ({
+          tabPress: (e) => {
+            const state = navigation.getState();
+            if (state.routes[state.index].name === 'policies') {
+              e.preventDefault();
+              navigation.navigate('policies', { screen: 'index' });
+            }
+          },
+        })}
       />
       <Tabs.Screen
         name="messages"
@@ -69,6 +87,15 @@ export default function TabLayout() {
           headerShown: false,
           tabBarIcon: ({ color, size }) => <TabIcon name="chatbubbles-outline" color={color} size={size} />,
         }}
+        listeners={({ navigation }) => ({
+          tabPress: (e) => {
+            const state = navigation.getState();
+            if (state.routes[state.index].name === 'messages') {
+              e.preventDefault();
+              navigation.navigate('messages', { screen: 'index' });
+            }
+          },
+        })}
       />
       <Tabs.Screen
         name="more"
@@ -77,6 +104,17 @@ export default function TabLayout() {
           headerShown: false,
           tabBarIcon: ({ color, size }) => <TabIcon name="menu-outline" color={color} size={size} />,
         }}
+        listeners={({ navigation }) => ({
+          tabPress: (e) => {
+            const state = navigation.getState();
+            const currentRoute = state.routes[state.index];
+            if (currentRoute.name === 'more') {
+              // Already on More tab — reset stack to index instead of staying frozen
+              e.preventDefault();
+              navigation.navigate('more', { screen: 'index' });
+            }
+          },
+        })}
       />
     </Tabs>
   );
